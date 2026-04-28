@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>🌳 Sistema de Reforestación</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(-45deg, #2e7d32, #66bb6a, #a8e063, #388e3c);
+}
+
+header {
+    background: #2e7d32;
+    color: white;
+    padding: 20px;
+    font-size: 26px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-guardar { background: green; }
+.btn-buscar { background: blue; }
+.btn-editar {
+    background: #fbc02d;
+    color: black;
+}
+.btn-eliminar { background: red; }
+
+#map {
+    height: 400px;
+    width: 90%;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    margin: 10px auto;
+    padding: 10px;
+    width: 300px;
+}
+
+#error {
+    color: red;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌳 Sistema de Reforestación</header>
+
+<input id="nombre" placeholder="Nombre"><br>
+<input id="tipo" placeholder="Tipo árbol"><br>
+<input id="ubicacion" placeholder="Ubicación"><br>
+<input id="cantidad" type="number" placeholder="Cantidad"><br>
+
+<button class="btn-guardar" onclick="guardar()">Guardar</button>
+
+<p id="error"></p>
+
+<h3>Buscar ubicación</h3>
+<input id="buscar">
+<button class="btn-buscar" onclick="buscarLugar()">Buscar</button>
+
+<div id="map"></div>
+
+<h3>Gráfica</h3>
+<canvas id="grafica"></canvas>
+
+<h3>Registros</h3>
+<div id="lista"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
